@@ -14,70 +14,76 @@ class PatientsDetails extends StatelessWidget {
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
     return Container(
-        padding: EdgeInsets.all(defaultPadding),
-        decoration: BoxDecoration(
-          color: secondaryColor,
-          borderRadius: const BorderRadius.all(Radius.circular(10)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (Responsive.isMobile(context))
-              Column(
-                children: [
-                  textView(),
-                  SizedBox(
-                    height: 10.0,
-                  ),
-                  SearchField(),
-                ],
-              ),
-            if (!Responsive.isMobile(context))
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(flex: 3, child: textView()),
-                  Expanded(flex: 5, child: SearchField())
-                ],
-              ),
-            SizedBox(
-              height: 10.0,
+      padding: EdgeInsets.all(defaultPadding),
+      decoration: BoxDecoration(
+        color: secondaryColor,
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Header + barre de recherche (version mobile)
+          if (Responsive.isMobile(context))
+            Column(
+              children: [
+                textView(),
+                SizedBox(height: 10.0),
+                SearchField(),
+              ],
             ),
-            Container(
-              width: double.infinity,
-              height: 680,
-              child: DataTable2(
-                columnSpacing: defaultPadding,
-                headingRowHeight: defaultPadding * 5,
-                minWidth: 00,
-                decoration: BoxDecoration(color: Color(0xFF2CABB8)),
-                columns: [
+
+          // Header + barre de recherche (tablet / desktop)
+          if (!Responsive.isMobile(context))
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(flex: 3, child: textView()),
+                Expanded(flex: 5, child: SearchField()),
+              ],
+            ),
+
+          SizedBox(height: 10.0),
+
+          // Tableau des patients
+          Container(
+            width: double.infinity,
+            height: 680,
+            child: DataTable2(
+              columnSpacing: defaultPadding,
+              headingRowHeight: defaultPadding * 5,
+              minWidth: 0,
+              decoration: BoxDecoration(color: Color(0xFF2CABB8)),
+              columns: [
+                DataColumn(
+                  label: Text("Nom du patient"),
+                ),
+                DataColumn(
+                  label: Text("Service / prise en charge"),
+                ),
+                if (size.width > 1500)
                   DataColumn(
-                    label: Text("Patient Name"),
+                    label: Text("Date du rendez-vous"),
                   ),
+                if ((!Responsive.isMobile(context) &&
+                        !Responsive.isTablet(context)) ||
+                    size.width > 1250)
                   DataColumn(
-                    label: Text("Department"),
+                    label: Text("Numéro de dossier"),
                   ),
-                  if (size.width > 1500)
-                    DataColumn(
-                      label: Text("Appointment Date"),
-                    ),
-                  if ((!Responsive.isMobile(context) &&
-                          !Responsive.isTablet(context)) ||
-                      size.width > 1250)
-                    DataColumn(
-                      label: Text("Serial Number"),
-                    ),
-                ],
-                rows: List.generate(
-                  demoPatientRecords.length,
-                  (index) =>
-                      patientDataRow(demoPatientRecords[index], context, size),
+              ],
+              rows: List.generate(
+                demoPatientRecords.length,
+                (index) => patientDataRow(
+                  demoPatientRecords[index],
+                  context,
+                  size,
                 ),
               ),
             ),
-          ],
-        ));
+          ),
+        ],
+      ),
+    );
   }
 }
 
@@ -108,8 +114,12 @@ DataRow patientDataRow(
   );
 }
 
+// Titre au-dessus du tableau
 Widget textView() => Text(
-      "Patients",
+      "Liste des patients",
       style: TextStyle(
-          color: Colors.black, fontWeight: FontWeight.w600, fontSize: 17.0),
+        color: Colors.black,
+        fontWeight: FontWeight.w600,
+        fontSize: 17.0,
+      ),
     );

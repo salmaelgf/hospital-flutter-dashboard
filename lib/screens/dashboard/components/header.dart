@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide MenuController;
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:hospital_dashboard/controllers/MenuController.dart';
+import 'package:hospital_dashboard/controllers/AppMenuController.dart';
 import 'package:provider/provider.dart';
 
 import '../../../constants.dart';
@@ -16,22 +16,31 @@ class Header extends StatelessWidget {
     return Container(
       padding: EdgeInsets.symmetric(vertical: 15.0),
       decoration: BoxDecoration(
-          color: secondaryColor, borderRadius: BorderRadius.circular(10.0)),
+        color: secondaryColor,
+        borderRadius: BorderRadius.circular(10.0),
+      ),
       child: Row(
         children: [
+          // Bouton menu pour mobile / tablette
           if (!Responsive.isDesktop(context))
             IconButton(
               icon: Icon(Icons.menu),
-              onPressed: context.read<MenuController>().controlMenu,
+              onPressed: context.read<AppMenuController>().controlMenu,
             ),
+
+          // Barre de recherche (masquée sur mobile)
           if (!Responsive.isMobile(context))
             Expanded(
               child: Container(
-                  margin: EdgeInsets.symmetric(horizontal: 20.0),
-                  child: SearchField()),
+                margin: EdgeInsets.symmetric(horizontal: 20.0),
+                child: SearchField(),
+              ),
             ),
+
           Spacer(),
-          ProfileCard()
+
+          // Profil + notifications
+          ProfileCard(),
         ],
       ),
     );
@@ -49,6 +58,7 @@ class ProfileCard extends StatelessWidget {
       margin: EdgeInsets.only(right: defaultPadding),
       child: Row(
         children: [
+          // Icône notifications (nouveaux RDV, alertes patients à risque, etc.)
           Container(
             margin: EdgeInsets.only(right: 20.0),
             child: SvgPicture.asset(
@@ -57,6 +67,8 @@ class ProfileCard extends StatelessWidget {
               height: !Responsive.isMobile(context) ? 22 : 18,
             ),
           ),
+
+          // Icône messages (messages thérapeute–patient)
           Container(
             margin: EdgeInsets.only(right: 20.0),
             child: SvgPicture.asset(
@@ -65,10 +77,18 @@ class ProfileCard extends StatelessWidget {
               height: !Responsive.isMobile(context) ? 22 : 18,
             ),
           ),
-          Image.asset(
-            "assets/images/client_img.png",
-            height: !Responsive.isMobile(context) ? 44 : 40,
-          ),
+
+          // Avatar du thérapeute (ou admin)
+          CircleAvatar(
+  radius: !Responsive.isMobile(context) ? 22 : 20,
+  backgroundColor: primaryColor.withOpacity(0.15),
+  child: Icon(
+    Icons.person,
+    color: primaryColor,
+    size: !Responsive.isMobile(context) ? 26 : 22,
+  ),
+),
+
         ],
       ),
     );
@@ -86,16 +106,21 @@ class SearchField extends StatelessWidget {
       height: 50.0,
       padding: EdgeInsets.symmetric(horizontal: 10.0),
       decoration: BoxDecoration(
-          color: bgColor, borderRadius: BorderRadius.circular(25.0)),
+        color: bgColor,
+        borderRadius: BorderRadius.circular(25.0),
+      ),
       child: Center(
         child: Row(
           children: [
             Icon(Icons.search, color: hintColor),
+
+            // Zone de saisie de recherche
             Expanded(
               child: TextField(
                 style: TextStyle(color: Colors.black),
                 decoration: InputDecoration.collapsed(
-                  hintText: "Search here...",
+                  hintText:
+                      "Rechercher un patient, un rendez-vous, un score...",
                   hintStyle: TextStyle(color: hintColor),
                   border: InputBorder.none,
                 ),

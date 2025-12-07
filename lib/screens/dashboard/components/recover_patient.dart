@@ -20,25 +20,29 @@ class RecoveryReports extends StatelessWidget {
           Text(
             "Total Recover Report",
             style: TextStyle(
-                color: Colors.black,
-                fontWeight: FontWeight.w600,
-                fontSize: 17.0),
+              color: Colors.black,
+              fontWeight: FontWeight.w600,
+              fontSize: 17.0,
+            ),
           ),
           Divider(),
-          SfCartesianChart(primaryXAxis: CategoryAxis(), series: <ChartSeries>[
-            LineSeries<SalesData, String>(
+          SfCartesianChart(
+            primaryXAxis: CategoryAxis(),
+            series: <CartesianSeries<SalesData, String>>[
+              LineSeries<SalesData, String>(
                 dataSource: [
                   SalesData('Jan', 135, Colors.red),
                   SalesData('Feb', 128, Colors.green),
                   SalesData('Mar', 134, Colors.blue),
                   SalesData('Apr', 132, Colors.greenAccent),
-                  SalesData('May', 140, Colors.black)
+                  SalesData('May', 140, Colors.black),
                 ],
-                // Bind the color for all the data points from the data source
                 pointColorMapper: (SalesData sales, _) => sales.segmentColor,
                 xValueMapper: (SalesData sales, _) => sales.year,
-                yValueMapper: (SalesData sales, _) => sales.sales)
-          ])
+                yValueMapper: (SalesData sales, _) => sales.sales,
+              ),
+            ],
+          ),
         ],
       ),
     );
