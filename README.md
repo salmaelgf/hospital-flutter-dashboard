@@ -2,17 +2,6 @@
 
  Responsive dashboard in Flutter it works perfectly on the Web, Tablet also on both Android and iOS phones
 
-# Web
-
-<img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/home.png?raw=true"  height="420" />  <img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/home1.png?raw=true" height="420" /> <img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/home2.png?raw=true"  height="420" />
-
-# Tablet
-
-<img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/tablet.png?raw=true"  height="420" />  <img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/tablet1.png?raw=true" height="420" /> <img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/tablet2.png?raw=true"  height="420" />
-
-# Phone
-
-<img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/mobile.png?raw=true"  height="420" />  <img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/mobile1.png?raw=true" height="420" /> <img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/mobile2.png?raw=true"  height="420" /> <img src="https://github.com/boffincoders/HospitalManagementDashboard/blob/master/screens/mobile3.png?raw=true"  height="420" />
 
 
 ## Getting Started
